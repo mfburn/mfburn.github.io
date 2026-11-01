@@ -1,0 +1,9 @@
+{
+  "name": "mfburn-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MFBURN — oldschool web 1.0 homepage (static site)",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
