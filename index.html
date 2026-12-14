@@ -1,519 +1,115 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MFBURN — инди-разработчик игр и приложений. Домашняя страница.">
-<title>MFBURN :: Домашняя страница инди-разработчика</title>
-<style>
-/* ============================================================
-   MFBURN HOMEPAGE — web 1.0, свёрстано в Блокноте
-   ============================================================ */
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-    background-color: #000014;
-    /* звёздное небо, выложенное плиткой */
-    background-image:
-        radial-gradient(1px 1px at 20px 30px, #ffffff 100%, transparent),
-        radial-gradient(1px 1px at 130px 80px, #aaaaff 100%, transparent),
-        radial-gradient(2px 2px at 70px 150px, #ffffcc 100%, transparent),
-        radial-gradient(1px 1px at 180px 40px, #ffffff 100%, transparent),
-        radial-gradient(1px 1px at 40px 190px, #88aaff 100%, transparent),
-        radial-gradient(1px 1px at 220px 160px, #ffffff 100%, transparent),
-        radial-gradient(2px 2px at 250px 90px, #ffcccc 100%, transparent),
-        radial-gradient(1px 1px at 100px 220px, #ffffff 100%, transparent);
-    background-size: 280px 260px;
-    background-attachment: fixed;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 16px;
-    color: #000000;
-    padding: 12px;
-}
-
-/* ---------- классические ссылки ---------- */
-a { color: #0000ee; }
-a:visited { color: #551a8b; }
-a:active { color: #ff0000; }
-
-/* ---------- главная таблица ---------- */
-.page {
-    width: 780px;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
-/* ---------- панель-«окно» ---------- */
-.win {
-    background: #c0c0c0;
-    border: 2px solid;
-    border-color: #ffffff #808080 #808080 #ffffff;
-    box-shadow: 2px 2px 0 #000000;
-    margin-bottom: 14px;
-}
-.win-title {
-    background: linear-gradient(90deg, #000080, #1084d0);
-    color: #ffffff;
-    font-family: Tahoma, Verdana, sans-serif;
-    font-weight: bold;
-    font-size: 12px;
-    padding: 3px 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    letter-spacing: 1px;
-    user-select: none;
-}
-.win-title .btns span {
-    display: inline-block;
-    width: 14px; height: 12px;
-    line-height: 10px;
-    background: #c0c0c0;
-    border: 1px solid;
-    border-color: #ffffff #808080 #808080 #ffffff;
-    color: #000000;
-    font-size: 9px;
-    text-align: center;
-    margin-left: 2px;
-}
-.win-body { padding: 10px; }
-
-/* ---------- шапка ---------- */
-.logo-block {
-    text-align: center;
-    padding: 26px 10px 20px;
-    background: #000000;
-    border: 2px solid;
-    border-color: #808080 #ffffff #ffffff #808080;
-}
-.logo {
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-    font-size: clamp(38px, 9vw, 72px);
-    letter-spacing: 10px;
-    color: #00ff41;
-    text-shadow:
-        3px 3px 0 #003b0f,
-        6px 6px 0 #001505;
-}
-.logo-domain {
-    font-size: clamp(22px, 5vw, 44px);
-    letter-spacing: 4px;
-}
-
-/* ---------- бегущая строка ---------- */
-.marquee-wrap {
-    background: #000000;
-    border: 2px inset #808080;
-    margin: 10px 0;
-}
-.marquee-wrap marquee {
-    color: #00ff41;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 14px;
-    padding: 4px 0;
-}
-
-/* ---------- навигация ---------- */
-.nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    justify-content: center;
-    margin: 10px 0;
-}
-.nav a {
-    font-family: Tahoma, Verdana, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #000000;
-    background: #c0c0c0;
-    border: 2px solid;
-    border-color: #ffffff #808080 #808080 #ffffff;
-    box-shadow: 1px 1px 0 #000000;
-    padding: 4px 14px;
-    white-space: nowrap;
-}
-.nav a:hover { background: #d4d0c8; color: #000080; }
-.nav a:active {
-    border-color: #808080 #ffffff #ffffff #808080;
-    box-shadow: none;
-}
-
-/* ---------- две колонки ---------- */
-.cols { display: flex; gap: 14px; align-items: flex-start; }
-.col-side { width: 168px; flex: none; }
-.col-main { flex: 1; min-width: 0; }
-
-/* ---------- меню слева ---------- */
-.menu-list { list-style: none; font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
-.menu-list li { margin: 2px 0; }
-.menu-list a {
-    display: block;
-    padding: 4px 6px;
-    text-decoration: none;
-    color: #000000;
-    background: #c0c0c0;
-    border: 1px solid;
-    border-color: #ffffff #808080 #808080 #ffffff;
-}
-.menu-list a::before { content: "\25B8\00A0"; color: #000080; }
-.menu-list a:hover { background: #000080; color: #ffffff; }
-.menu-list a:hover::before { color: #ffff00; }
-
-/* ---------- счётчик ---------- */
-.counter {
-    text-align: center;
-    font-family: "Courier New", Courier, monospace;
-}
-.counter .digits {
-    display: inline-block;
-    background: #000000;
-    border: 2px inset #808080;
-    color: #ff0000;
-    font-weight: bold;
-    font-size: 22px;
-    letter-spacing: 4px;
-    padding: 2px 8px;
-    margin: 6px 0;
-    text-shadow: 0 0 6px #ff0000;
-}
-.counter small { font-size: 10px; color: #404040; }
-
-/* ---------- кнопки 88x31 ---------- */
-.btn88 {
-    display: block;
-    width: 88px; height: 31px;
-    margin: 8px auto;
-    border: 1px solid #000000;
-    font-family: Tahoma, Verdana, sans-serif;
-    font-size: 8px;
-    font-weight: bold;
-    text-align: center;
-    line-height: 1.25;
-    text-decoration: none;
-    overflow: hidden;
-}
-.btn88:hover { filter: brightness(1.2); }
-
-/* ---------- контент ---------- */
-h2.section {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 18px;
-    color: #000080;
-    border-bottom: 2px groove #808080;
-    margin: 14px 0 8px;
-    padding-bottom: 2px;
-}
-h2.section::before { content: ">> "; color: #ff0000; }
-
-p { margin: 8px 0; line-height: 1.45; }
-p.drop::first-letter {
-    font-size: 34px;
-    font-weight: bold;
-    color: #000080;
-    float: left;
-    line-height: 0.85;
-    padding-right: 4px;
-}
-
-/* новости */
-.news-item { margin: 8px 0; }
-.news-date {
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-    color: #ffffff;
-    background: #000080;
-    padding: 0 5px;
-    font-size: 13px;
-}
-
-/* игра */
-.game-table { width: 100%; border-collapse: collapse; }
-.game-table td { vertical-align: top; padding: 6px; }
-.game-shot {
-    border: 2px solid;
-    border-color: #808080 #ffffff #ffffff #808080;
-    background: #000000;
-    padding: 3px;
-}
-.game-shot img { display: block; width: 100%; max-width: 320px; image-rendering: auto; }
-.game-title {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 20px;
-    font-weight: bold;
-    color: #000080;
-}
-.new-tag {
-    color: #ff0000;
-    font-weight: bold;
-    font-family: "Courier New", Courier, monospace;
-    animation: blink 0.9s steps(2, start) infinite;
-}
-@keyframes blink { to { visibility: hidden; } }
-
-.store-btn {
-    display: inline-block;
-    font-family: Tahoma, Verdana, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #000000;
-    background: #c0c0c0;
-    border: 2px solid;
-    border-color: #ffffff #808080 #808080 #ffffff;
-    box-shadow: 1px 1px 0 #000000;
-    padding: 6px 16px;
-    margin: 4px 6px 4px 0;
-}
-.store-btn:hover { background: #d4d0c8; color: #000080; }
-.store-btn:active { border-color: #808080 #ffffff #ffffff #808080; box-shadow: none; }
-
-/* стройка */
-.construction {
-    text-align: center;
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-    color: #ffff00;
-    background: repeating-linear-gradient(45deg, #000000 0 16px, #202000 16px 32px);
-    border: 2px solid #ffff00;
-    padding: 10px;
-    margin: 8px 0;
-}
-
-/* webring */
-.webring {
-    text-align: center;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 13px;
-    background: #c0c0c0;
-    border: 2px groove #808080;
-    padding: 6px;
-}
-
-/* подвал */
-.footer {
-    text-align: center;
-    color: #aaaaaa;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 11px;
-    line-height: 1.7;
-    margin: 18px 0 8px;
-}
-.footer a { color: #aaaaff; }
-.footer .tiny { font-size: 10px; color: #666666; }
-
-/* ---------- мобильные ---------- */
-@media (max-width: 700px) {
-    body { padding: 6px; }
-    .cols { flex-direction: column; }
-    .col-side { width: 100%; order: 2; }
-    .col-main { order: 1; }
-    .game-table, .game-table tbody, .game-table tr, .game-table td { display: block; width: 100%; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MFBURN — игры и приложения инди-разработчика.">
+  <meta name="theme-color" content="#111312">
+  <title>MFBURN — игры и приложения</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
-<div class="page">
-
-    <!-- ШАПКА -->
-    <div class="logo-block">
-        <div class="logo logo-domain">mfburn.github.io</div>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="MFBURN — наверх">MFBURN<span aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#games">Игры</a>
+        <a href="#apps">Приложения</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- БЕГУЩАЯ СТРОКА -->
-    <div class="marquee-wrap">
-        <marquee scrollamount="4">+++ ДОБРО ПОЖАЛОВАТЬ НА ДОМАШНЮЮ СТРАНИЦУ MFBURN +++ сайт находится в стадии ВЕЧНОЙ РАЗРАБОТКИ +++ новая игра «МЕТАЛЛОИСКАИТЕЛЬ В ЧЕРНОБЫЛЕ» уже в разделе ИГРЫ +++ обратная связь — в Telegram, кнопка слева +++</marquee>
-    </div>
+  <main class="container">
+    <section class="projects-section" id="games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <h2 id="games-title">Игры</h2>
+        <span class="section-count" aria-label="3 игры">03</span>
+      </div>
 
-    <!-- НАВИГАЦИЯ -->
-    <div class="nav">
-        <a href="#top">ГЛАВНАЯ</a>
-        <a href="#news">НОВОСТИ</a>
-        <a href="#games">ИГРЫ</a>
-        <a href="#apps">ПРИЛОЖЕНИЯ</a>
-        <a href="#links">ССЫЛКИ</a>
-        <a href="#about">ОБО МНЕ</a>
-    </div>
+      <!--
+        Каждый проект — отдельный блок <article class="project">.
+        Чтобы добавить проект, скопируйте весь блок article и замените содержимое.
+        Для проекта без ссылки замените <a class="project-link"> на <span class="release-status">.
+      -->
 
-    <div class="cols" id="top">
-
-        <!-- ЛЕВАЯ КОЛОНКА -->
-        <div class="col-side">
-
-            <div class="win">
-                <div class="win-title"><span>&#128194; МЕНЮ</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <ul class="menu-list">
-                        <li><a href="#top">Главная</a></li>
-                        <li><a href="#news">Новости</a></li>
-                        <li><a href="#games">Игры</a></li>
-                        <li><a href="#apps">Приложения</a></li>
-                        <li><a href="#links">Ссылки</a></li>
-                        <li><a href="#about">Обо мне</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="win">
-                <div class="win-title"><span>&#128200; СЧЁТЧИК</span><span class="btns"><span>&times;</span></span></div>
-                <div class="win-body counter">
-                    вы посетитель №<br>
-                    <span class="digits" id="hit-counter">000000</span><br>
-                    <small>с 01.11.2024</small>
-                </div>
-            </div>
-
-            <div class="win">
-                <div class="win-title"><span>&#9200; ЧАСЫ</span><span class="btns"><span>&times;</span></span></div>
-                <div class="win-body counter">
-                    на ваших часах:<br>
-                    <span class="digits" id="clock" style="font-size:16px; color:#00ff41; text-shadow:0 0 6px #00ff41;">--:--:--</span>
-                </div>
-            </div>
-
-            <div class="win">
-                <div class="win-title"><span>&#127760; КНОПКИ</span><span class="btns"><span>&times;</span></span></div>
-                <div class="win-body">
-                    <a class="btn88" href="https://t.me/boo1042" style="background:#229ED9; color:#ffffff; padding-top:5px;">TELEGRAM<br>&#9992; @boo1042</a>
-                    <span class="btn88" style="background:#000080; color:#ffffff; padding-top:5px; cursor:default;">MADE WITH<br>NOTEPAD.EXE</span>
-                    <span class="btn88" style="background:#000000; color:#00ff41; padding-top:5px; cursor:default; font-family:'Courier New',monospace;">HTML 3.2<br>VALID (почти)</span>
-                    <span class="btn88" style="background:linear-gradient(180deg,#ffcc00,#ff6600); color:#000000; padding-top:5px; cursor:default;">BEST VIEWED<br>800&times;600</span>
-                    <span class="btn88" style="background:#c0c0c0; color:#000000; padding-top:5px; cursor:default;">ANY BROWSER<br>FRIENDLY</span>
-                </div>
-            </div>
-
+      <!-- Игра 1 -->
+      <article class="project">
+        <div class="project-info">
+          <div class="project-title-row">
+            <img class="project-icon" src="assets/icon2.png" alt="Иконка игры" width="88" height="88">
+            <h3>Металлоискатель в чернобыле</h3>
+          </div>
+          <p class="project-description">Мобильная игра-симулятор металлоискателя в Чернобыле</p>
+          <!-- Замените ссылку в href на страницу своей игры -->
+          <a class="project-link" href="https://www.rustore.ru/catalog/app/com.madsquid.chernometal" target="_blank" rel="noopener noreferrer">
+            Открыть игру
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+          </a>
         </div>
-
-        <!-- ОСНОВНАЯ КОЛОНКА -->
-        <div class="col-main">
-
-            <div class="win">
-                <div class="win-title"><span>&#127968; index.html — ДОБРО ПОЖАЛОВАТЬ</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <p class="drop">Приветствую тебя, кибер-странник! Ты попал на домашнюю страницу инди-разработчика игр и приложений.</p>
-                                  </div>
-            </div>
-
-            <div class="win" id="news">
-                <div class="win-title"><span>&#128240; news.txt — НОВОСТИ САЙТА</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <div class="news-item"><span class="news-date">01.11.2026</span> Сайт полностью пересобран в олдскульном стиле web 1.0. Никаких фреймворков — только таблицы, только хардкор!</div>
-                    <div class="news-item"><span class="news-date">2025</span> Релиз игры <b>«МЕТАЛЛОИСКАИТЕЛЬ В ЧЕРНОБЫЛЕ»</b> в Яндекс Играх и RuStore. Ура, товарищи!</div>
-                    <div class="news-item"><span class="news-date">2024</span> Домашняя страница MFBURN открыла двери посетителям. Счётчик обнулён.</div>
-                </div>
-            </div>
-
-            <div class="win" id="games">
-                <div class="win-title"><span>&#127918; games\ — МОИ ИГРЫ</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <h2 class="section">ИГРЫ</h2>
-                    <table class="game-table">
-                        <tr>
-                            <td style="width:340px;">
-                                <div class="game-shot">
-                                    <img src="banner_1.png" alt="Металлоискатель в Чернобыле — скриншот">
-                                </div>
-                            </td>
-                            <td>
-                                <div class="game-title">МЕТАЛЛОИСКАИТЕЛЬ В ЧЕРНОБЫЛЕ <span class="new-tag">*NEW!*</span></div>
-                                <p>Готов стать настоящим сталкером, не выходя из дома? Отправляйся в мрачные, но завораживающие зоны Чернобыля, чтобы найти артефакты прошлого, редкие реликвии и… то, что лучше бы оставалось под землёй.</p>
-                                <p style="font-size:13px; color:#404040;">Жанр: симулятор / поиск &bull; Платформы: Web, Android &bull; Цена: бесплатно</p>
-                                <div>
-                                    <a class="store-btn" href="https://yandex.ru/games/app/418696?utm_source=app_page">&#9658; ЯНДЕКС ИГРЫ</a>
-                                    <a class="store-btn" href="https://www.rustore.ru/catalog/app/com.madsquid.chernometal">&#9658; RUSTORE</a>
-                                </div>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <div class="win" id="apps">
-                <div class="win-title"><span>&#128188; apps\ — ПРИЛОЖЕНИЯ</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <h2 class="section">ПРИЛОЖЕНИЯ</h2>
-                    <div class="construction">
-                        &#9888; &#128679; РАЗДЕЛ НАХОДИТСЯ В РАЗРАБОТКЕ &#128679; &#9888;<br>
-                        <span style="font-size:12px; color:#ffffff;">приложения пилятся — заходите позже</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="win" id="links">
-                <div class="win-title"><span>&#128279; links.htm — ДРУЖЕСТВЕННЫЕ САЙТЫ</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <h2 class="section">ССЫЛКИ</h2>
-                    <ul style="margin-left:22px; line-height:1.9;">
-                        <li><a href="https://t.me/boo1042">Мой Telegram</a> — связь</li>
-                        <li><a href="https://yandex.ru/games/app/418696?utm_source=app_page">Яндекс Игры</a> — играть в «Металлоискатель»</li>
-                        <li><a href="https://www.rustore.ru/catalog/app/com.madsquid.chernometal">RuStore</a> — версия для Android</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="win" id="about">
-                <div class="win-title"><span>&#128100; about.txt — ОБО МНЕ</span><span class="btns"><span>_</span><span>&#9633;</span><span>&times;</span></span></div>
-                <div class="win-body">
-                    <h2 class="section">ОБО МНЕ</h2>
-                    <p>Я делаю игры и приложения в одиночку — от идеи и кода до звуков и картинок. Люблю мрачные атмосферные миры, старую электронику и интернет времён диалапа.</p>
-                </div>
-            </div>
-
+        <div class="project-gallery" aria-label="Скриншоты игры">
+          <img src="assets/scr101.webp" alt="Скриншот игры 1" width="600" height="600" loading="lazy">
+          <img src="assets/scr102.webp" alt="Скриншот игры 2" width="600" height="600" loading="lazy">
+          <img src="assets/scr103.webp" alt="Скриншот игры 3" width="600" height="600" loading="lazy">
         </div>
+      </article>
+
+      <!-- Игра 2 -->
+      <article class="project">
+        <div class="project-info">
+          <div class="project-title-row">
+            <img class="project-icon" src="assets/icon.png" alt="Иконка игры" width="88" height="88">
+            <h3>Epic Dungeon Rush</h3>
+          </div>
+          <p class="project-description">Мобильный данжн краулер, от первого лица.</p>
+          <span class="release-status"><span aria-hidden="true"></span>Скоро релиз</span>
+        </div>
+        <div class="project-gallery" aria-label="Скриншоты игры">
+          <img src="assets/scr201.webp" alt="Скриншот игры 1" width="600" height="600" loading="lazy">
+          <img src="assets/scr202.webp" alt="Скриншот игры 2" width="600" height="600" loading="lazy">
+          <img src="assets/scr203.webp" alt="Скриншот игры 3" width="600" height="600" loading="lazy">
+        </div>
+      </article>
+
+     
+
+    <section class="projects-section" id="apps" aria-labelledby="apps-title">
+      <div class="section-heading">
+        <h2 id="apps-title">Приложения</h2>
+        <span class="section-count" aria-label="1 приложение">01</span>
+      </div>
+
+      <!-- Приложение 1 -->
+      <article class="project">
+        <div class="project-info">
+          <div class="project-title-row">
+            <img class="project-icon" src="assets/icon_app1.png" alt="Иконка приложения" width="88" height="88">
+            <h3>Frame By Frame</h3>
+          </div>
+          <p class="project-description">Приложение для создание покадровой анимации из фото (стоп-моушен)/</p>
+          <!-- Замените ссылку в href на страницу своего приложения -->
+          <a class="project-link" href="https://www.rustore.ru/catalog/app/com.example.framebyframe" target="_blank" rel="noopener noreferrer">
+            Открыть приложение
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+          </a>
+        </div>
+        <div class="project-gallery project-gallery--portrait" aria-label="Скриншоты приложения">
+          <img src="assets/scr1.webp" alt="Скриншот приложения 1" width="900" height="1600" loading="lazy">
+          <img src="assets/scr2.png" alt="Скриншот приложения 2" width="900" height="1600" loading="lazy">
+          <img src="assets/scr3.png" alt="Скриншот приложения 3" width="900" height="1600" loading="lazy">
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 MFBURN</p>
+      <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
     </div>
-
-    <!-- WEBRING -->
-    <div class="webring">
-        &laquo; <a href="#top">предыдущий</a> | <b>ИНДИ-РАЗРАБОТЧИКИ РУНЕТА</b> | <a href="#top">случайный</a> | <a href="#top">следующий</a> &raquo;
-    </div>
-
-    <!-- ПОДВАЛ -->
-    <div class="footer">
-        &copy; 2024&ndash;2026 MFBURN &bull; все права защищены &bull; система в сети<br>
-        лучше всего смотрится при разрешении 800&times;600 и 256 цветах<br>
-        последнее обновление: <b>01.11.2026</b> &bull; <span id="days-online"></span><br>
-        <span class="tiny">этот сайт не использует cookies и не следит за вами &bull; handshake 14.4k &bull; NO CARRIER</span>
-    </div>
-
-</div>
-
-<script>
-/* счётчик посещений — как в старые добрые, только честный (localStorage) */
-(function () {
-    var base = 13337;
-    var key = 'mfburn_hits';
-    var n = parseInt(localStorage.getItem(key) || '0', 10) + 1;
-    try { localStorage.setItem(key, String(n)); } catch (e) {}
-    var el = document.getElementById('hit-counter');
-    el.textContent = String(base + n).padStart(6, '0');
-})();
-
-/* часы */
-(function () {
-    function tick() {
-        var d = new Date();
-        var p = function (x) { return String(x).padStart(2, '0'); };
-        document.getElementById('clock').textContent =
-            p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-    }
-    tick();
-    setInterval(tick, 1000);
-})();
-
-/* дней в сети */
-(function () {
-    var start = new Date(2024, 10, 1);
-    var days = Math.max(0, Math.floor((Date.now() - start.getTime()) / 86400000));
-    document.getElementById('days-online').textContent =
-        'сайт в сети уже ' + days + ' дн.';
-})();
-</script>
-
+  </footer>
 </body>
 </html>

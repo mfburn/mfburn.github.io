@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title">
+  <title id="title">Заполнитель квадратного скриншота</title>
+  <rect width="600" height="600" fill="#181b19"/>
+  <g fill="none" stroke="#303531" stroke-width="2">
+    <path d="M0 150h600M0 300h600M0 450h600M150 0v600M300 0v600M450 0v600"/>
+    <rect x="24" y="24" width="552" height="552"/>
+  </g>
+  <circle cx="300" cy="270" r="68" fill="none" stroke="#687068" stroke-width="3"/>
+  <path d="m222 370 78-100 78 100Z" fill="none" stroke="#687068" stroke-width="3"/>
+  <text x="300" y="490" fill="#a5aaa2" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" letter-spacing="5">СКРИНШОТ</text>
+</svg>
