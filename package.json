@@ -4,6 +4,7 @@
   "private": true,
   "description": "MFBURN — minimalist indie developer portfolio (static site)",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "npm --prefix editor-src run build"
   }
 }
